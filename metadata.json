@@ -1,0 +1,6 @@
+{
+  "name": "RTN & RTP Executive Portal",
+  "description": "ระบบบริหารงานกำลังพลระดับผู้บริหาร — Royal Thai Navy & Royal Thai Police Roleplay Executive Command Portal",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

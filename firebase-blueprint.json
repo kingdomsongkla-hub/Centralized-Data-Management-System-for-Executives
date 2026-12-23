@@ -1,0 +1,158 @@
+{
+  "entities": {
+    "ExecUser": {
+      "title": "Executive User Profile",
+      "description": "Authenticated Google executive user profile, approval status, and role assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "initials": { "type": "string", "maxLength": 8 },
+        "photoURL": { "type": "string", "maxLength": 600 },
+        "robloxName": { "type": "string", "maxLength": 80 },
+        "discordName": { "type": "string", "maxLength": 80 },
+        "agency": { "type": "string", "maxLength": 80 },
+        "role": { "type": "string", "enum": ["pending", "command", "operations", "directorate"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "notifyNewApplicants": { "type": "boolean" },
+        "notifyGoogleRequests": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "status", "notifyNewApplicants", "notifyGoogleRequests", "createdAt", "updatedAt"]
+    },
+    "AdminAccount": {
+      "title": "Executive Directory Account",
+      "description": "Managed executive directory record configured by Command tier.",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "minLength": 2, "maxLength": 60, "pattern": "^[a-zA-Z0-9_.\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["command", "operations", "directorate"] },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["username", "displayName", "role", "status", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Applicant": {
+      "title": "Applicant Record",
+      "description": "Recruitment applicant record synced from Google Sheets and reviewed in the portal.",
+      "type": "object",
+      "properties": {
+        "applicantCode": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "timestampLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "robloxName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "discordName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "robloxProfileUrl": { "type": "string", "maxLength": 300 },
+        "agency": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "equipment": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["รอตรวจสอบ", "กำลังดำเนินการ", "ผ่าน", "ไม่ผ่าน", "ยกเลิกการสมัคร"] },
+        "initialRank": { "type": "string", "maxLength": 80 },
+        "initialAffiliation": { "type": "string", "maxLength": 120 },
+        "decisionBy": { "type": "string", "maxLength": 100 },
+        "decisionNote": { "type": "string", "maxLength": 300 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicantCode", "timestampLabel", "robloxName", "discordName", "agency", "status", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "Member": {
+      "title": "Active Personnel Member",
+      "description": "Enlisted and commissioned RTN & RTP personnel stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "memberCode": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "robloxName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "discordName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "robloxProfileUrl": { "type": "string", "maxLength": 300 },
+        "equipment": { "type": "string", "maxLength": 120 },
+        "agency": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "affiliation": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rank": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "score": { "type": "number" },
+        "status": { "type": "string", "enum": ["สมาชิกประจำการ", "พักการปฏิบัติหน้าที่", "ปลดประจำการ"] },
+        "sourceApplicantId": { "type": "string", "maxLength": 128 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberCode", "robloxName", "discordName", "agency", "affiliation", "rank", "score", "status", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "HistoryLog": {
+      "title": "Audit History Log Entry",
+      "description": "Immutable executive action audit trail record.",
+      "type": "object",
+      "properties": {
+        "timestampLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "robloxName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "action": {
+          "type": "string",
+          "enum": [
+            "อนุมัติผู้สมัคร",
+            "ไม่อนุมัติ",
+            "ปรับขั้น / เลื่อนยศ",
+            "อัปเดตคะแนน",
+            "แก้ไขข้อมูลสมาชิก",
+            "ลบสมาชิก",
+            "อนุมัติบัญชี Google",
+            "ปฏิเสธบัญชี Google",
+            "อัปเดตการตั้งค่า"
+          ]
+        },
+        "detail": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "performedBy": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "performedByRole": { "type": "string", "enum": ["command", "operations", "directorate"] },
+        "performedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["timestampLabel", "robloxName", "action", "detail", "performedBy", "performedByRole", "performedByUid", "createdAt"]
+    },
+    "SystemConfig": {
+      "title": "Portal System Configuration",
+      "description": "Bounded tag lists for agencies, ranks, affiliations, statuses, and Google Sheets sync settings.",
+      "type": "object",
+      "properties": {
+        "agencies": { "type": "array" },
+        "ranks": { "type": "array" },
+        "affiliations": { "type": "array" },
+        "statuses": { "type": "array" },
+        "sheetsConnected": { "type": "boolean" },
+        "sheetsUrl": { "type": "string", "maxLength": 300 },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["agencies", "ranks", "affiliations", "statuses", "sheetsConnected", "updatedByUid", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/execUsers/{userId}": {
+      "schema": { "$ref": "ExecUser" },
+      "description": "Executive Google user profiles and pending approval queue."
+    },
+    "/adminAccounts/{accountId}": {
+      "schema": { "$ref": "AdminAccount" },
+      "description": "Command-managed executive directory accounts and role assignments."
+    },
+    "/applicants/{applicantId}": {
+      "schema": { "$ref": "Applicant" },
+      "description": "Applicant queue records synced from Google Sheets."
+    },
+    "/members/{memberId}": {
+      "schema": { "$ref": "Member" },
+      "description": "Active RTN & RTP personnel records."
+    },
+    "/historyLogs/{logId}": {
+      "schema": { "$ref": "HistoryLog" },
+      "description": "Immutable audit trail of executive operations."
+    },
+    "/systemConfig/{configId}": {
+      "schema": { "$ref": "SystemConfig" },
+      "description": "Portal tag configuration (document ID 'portal')."
+    }
+  }
+}

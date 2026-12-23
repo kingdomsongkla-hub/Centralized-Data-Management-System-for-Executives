@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบผู้บริหาร — RTN &amp; RTP Executive Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6628e75bbd29b6ad===../../design-systems/executive-glass/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-container': '#1E3A8A',
+        'on-primary-container': '#DBEAFE',
+        'canvas-slate': '#0F172A',
+        'canvas-navy': '#1E3A8A',
+        'canvas-ocean': '#0C4A6E',
+        'accent-cyan': '#38BDF8',
+        'on-accent-cyan': '#0F172A',
+        'background': '#0F172A',
+        'on-background': '#F8FAFC',
+        'surface': '#15223E',
+        'on-surface': '#F8FAFC',
+        'surface-container-low': '#121C33',
+        'surface-container': '#1E293B',
+        'surface-container-high': '#28354E',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#475569',
+        'outline-variant': '#334155',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'warning': '#92400E',
+        'on-warning': '#FEF3C7',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'status-pending-bg': '#451A03',
+        'on-status-pending': '#FDE68A',
+        'status-progress-bg': '#0C4A6E',
+        'on-status-progress': '#BAE6FD',
+        'status-approved-bg': '#064E3B',
+        'on-status-approved': '#A7F3D0',
+        'status-rejected-bg': '#7F1D1D',
+        'on-status-rejected': '#FECACA',
+        'status-cancelled-bg': '#334155',
+        'on-status-cancelled': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .mesh-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0c4a6e 100%);
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 48px -12px rgba(2, 6, 23, 0.55);
+    }
+    .glass-input {
+      background-color: rgba(15, 23, 42, 0.55) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .glass-input:focus {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: #38bdf8;
+      outline: none;
+    }
+    .btn-glow {
+      box-shadow: 0 0 24px rgba(37, 99, 235, 0.55);
+    }
+  </style>
+</head>
+<body class="min-h-screen mesh-bg text-on-surface font-body relative overflow-x-hidden flex items-center justify-center p-gutter-lg sm:p-gutter-xl">
+
+  <!-- Ambient Glowing Orbs -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary/40 blur-3xl"></div>
+    <div class="absolute bottom-0 -right-20 w-96 h-96 rounded-full bg-accent-cyan/25 blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-info/20 blur-3xl"></div>
+  </div>
+
+  <main class="relative z-10 w-full max-w-md">
+    <div class="glass-panel rounded-lg overflow-hidden">
+      <div class="p-gutter-xl sm:p-section">
+        <header class="flex flex-col items-center text-center gap-gutter-md mb-section">
+          <div class="w-16 h-16 rounded-md bg-primary/30 border border-accent-cyan/40 text-on-primary flex items-center justify-center btn-glow">
+            <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;">shield_person</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent-cyan uppercase">Executive Command Portal</span>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
+              ระบบบริหารงานกำลังพลระดับผู้บริหาร
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Royal Thai Navy &amp; Royal Thai Police Roleplay
+            </p>
+          </div>
+        </header>
+
+        <div class="flex flex-col gap-gutter-md mb-gutter-lg">
+          <button type="button" onclick="document.getElementById(&#39;google-pending-note&#39;).hidden = false;" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-on-primary hover:bg-on-primary-container text-canvas-slate rounded font-label transition-colors duration-state-change shadow-lg">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+            </svg>
+            <span data-design-text-token="label-lg" class="text-label-lg font-semibold">เข้าสู่ระบบด้วย Google</span>
+          </button>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-center">
+            บัญชี Google ใหม่ต้องได้รับการอนุมัติและกำหนดระดับสิทธิ์จากระดับสั่งการก่อนเข้าใช้งาน
+          </p>
+          <div id="google-pending-note" hidden class="p-gutter-md rounded bg-status-pending-bg/90 border border-on-status-pending/40 text-on-status-pending text-body-sm flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md shrink-0">hourglass_top</span>
+            <span>กำลังตรวจสอบสิทธิ์บัญชี Google หากยังไม่ได้รับอนุมัติจะนำไปยังหน้ารอการอนุมัติ</span>
+          </div>
+          <div class="relative flex items-center py-gutter-xs">
+            <div class="flex-grow border-t border-outline-variant/60"></div>
+            <span data-design-text-token="body-sm" class="px-gutter-md font-body text-body-sm text-on-surface-variant">หรือ</span>
+            <div class="flex-grow border-t border-outline-variant/60"></div>
+          </div>
+        </div>
+
+        <form class="flex flex-col gap-gutter-lg" onsubmit="event.preventDefault(); document.getElementById(&#39;exec-login-ok&#39;).hidden = false;">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">ชื่อผู้ใช้งาน (Executive Username)</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 pointer-events-none">person</span>
+              <input type="text" value="cmd_thanakorn" placeholder="cmd_username" required class="glass-input w-full pl-10 pr-gutter-md py-gutter-sm rounded text-body-md text-on-surface placeholder:text-on-surface-variant">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">รหัสผ่าน (Password)</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 pointer-events-none">lock</span>
+              <input id="exec-pwd" type="password" value="••••••••••••" placeholder="••••••••••••" required class="glass-input w-full pl-10 pr-10 py-gutter-sm rounded text-body-md text-on-surface placeholder:text-on-surface-variant">
+              <button type="button" aria-label="แสดงหรือซ่อนรหัสผ่าน" onclick="const p=document.getElementById(&#39;exec-pwd&#39;); p.type=p.type===&#39;password&#39;?&#39;text&#39;:&#39;password&#39;;" class="absolute right-3 text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-title-md">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div id="exec-login-ok" hidden class="p-gutter-md rounded bg-status-approved-bg/80 border border-on-status-approved/30 text-on-status-approved text-body-sm flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md">verified_user</span>
+            <span>ยืนยันสิทธิ์ระดับผู้บริหารสำเร็จ กำลังเข้าสู่ระบบ...</span>
+          </div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-gradient-to-r from-primary to-info hover:from-primary-hover hover:to-primary text-on-primary rounded font-label btn-glow transition-all duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">เข้าสู่ระบบผู้บริหาร (Sign In)</span>
+          </button>
+        </form>
+      </div>
+
+      <footer class="px-gutter-xl py-gutter-md border-t border-outline-variant/50 text-center">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          จำกัดสิทธิ์เฉพาะเจ้าหน้าที่ระดับ Command / Operations / Directorate
+        </p>
+      </footer>
+    </div>
+  </main>
+
+
+
+</body></html>

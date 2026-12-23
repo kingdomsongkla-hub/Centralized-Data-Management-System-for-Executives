@@ -1,0 +1,541 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Reusable Hardened Helpers
+    // ------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner() {
+      return isSignedIn() && request.auth.token.email == 'kingdomsongkla@gmail.com';
+    }
+
+    function isBootstrapCommand() {
+      return isOwner() || (isSignedIn() && request.auth.token.email == 'pattakorn17195@gmail.com');
+    }
+
+    function execProfilePath() {
+      return /databases/$(database)/documents/execUsers/$(request.auth.uid);
+    }
+
+    function hasExecProfile() {
+      return isSignedIn() && exists(execProfilePath());
+    }
+
+    function execRole() {
+      return get(execProfilePath()).data.role;
+    }
+
+    function execStatus() {
+      return get(execProfilePath()).data.status;
+    }
+
+    function userProfilePath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function hasUserProfile() {
+      return isSignedIn() && exists(userProfilePath());
+    }
+
+    function userRole() {
+      return get(userProfilePath()).data.role;
+    }
+
+    function userStatus() {
+      return get(userProfilePath()).data.status;
+    }
+
+    function isCommand() {
+      return isBootstrapCommand()
+        || (hasUserProfile() && userStatus() == 'approved' && userRole() == 'command')
+        || (hasExecProfile() && execStatus() == 'approved' && execRole() == 'command');
+    }
+
+    function isOperations() {
+      return (hasUserProfile() && userStatus() == 'approved' && userRole() == 'operations')
+        || (hasExecProfile() && execStatus() == 'approved' && execRole() == 'operations');
+    }
+
+    function isApprovedExec() {
+      return isBootstrapCommand()
+        || (hasUserProfile() && userStatus() == 'approved' && userRole() in ['command', 'operations', 'directorate'])
+        || (hasExecProfile() && execStatus() == 'approved' && execRole() in ['command', 'operations', 'directorate']);
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isBoundedStringArray(val, maxItems) {
+      return val is list && val.size() <= maxItems && (val.size() == 0 || (val[0] is string && val[0].size() <= 120));
+    }
+
+    // ------------------------------------------------------------------
+    // Validation Blueprints
+    // ------------------------------------------------------------------
+    function isValidExecUser(data) {
+      return data.keys().hasAll([
+          'uid', 'email', 'displayName', 'role', 'status',
+          'notifyNewApplicants', 'notifyGoogleRequests', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'initials', 'photoURL',
+          'robloxName', 'discordName', 'agency', 'role', 'status',
+          'notifyNewApplicants', 'notifyGoogleRequests', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && isOptionalString(data, 'initials', 8)
+        && isOptionalString(data, 'photoURL', 600)
+        && isOptionalString(data, 'robloxName', 80)
+        && isOptionalString(data, 'discordName', 80)
+        && isOptionalString(data, 'agency', 80)
+        && data.role in ['pending', 'command', 'operations', 'directorate']
+        && data.status in ['pending', 'approved', 'rejected']
+        && data.notifyNewApplicants is bool
+        && data.notifyGoogleRequests is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserDoc(data) {
+      return data.keys().hasAll([
+          'uid', 'email', 'displayName', 'role', 'status', 'requestedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'initials', 'photoURL',
+          'robloxName', 'discordName', 'agency', 'role', 'status',
+          'notifyNewApplicants', 'notifyGoogleRequests',
+          'requestedAt', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && isOptionalString(data, 'initials', 8)
+        && isOptionalString(data, 'photoURL', 600)
+        && isOptionalString(data, 'robloxName', 80)
+        && isOptionalString(data, 'discordName', 80)
+        && isOptionalString(data, 'agency', 80)
+        && data.role in ['', 'pending', 'command', 'operations', 'directorate']
+        && data.status in ['pending', 'approved', 'rejected']
+        && (!('notifyNewApplicants' in data) || data.notifyNewApplicants is bool)
+        && (!('notifyGoogleRequests' in data) || data.notifyGoogleRequests is bool)
+        && data.requestedAt is timestamp
+        && (!('createdAt' in data) || data.createdAt is timestamp)
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidAdminAccount(data) {
+      return data.keys().hasAll([
+          'username', 'displayName', 'role', 'status', 'createdByUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'username', 'displayName', 'email', 'role', 'status', 'createdByUid', 'createdAt', 'updatedAt'
+        ])
+        && data.username is string && data.username.size() >= 2 && data.username.size() <= 60
+        && data.username.matches('^[a-zA-Z0-9_.\\-]+$')
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && isOptionalString(data, 'email', 160)
+        && data.role in ['command', 'operations', 'directorate']
+        && data.status in ['active', 'inactive']
+        && isValidId(data.createdByUid)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidApplicant(data) {
+      return data.keys().hasAll([
+          'applicantCode', 'timestampLabel', 'robloxName', 'discordName',
+          'agency', 'status', 'createdByUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'applicantCode', 'timestampLabel', 'robloxName', 'discordName',
+          'robloxProfileUrl', 'agency', 'equipment', 'status',
+          'initialRank', 'initialAffiliation', 'decisionBy', 'decisionNote',
+          'createdByUid', 'createdAt', 'updatedAt'
+        ])
+        && data.applicantCode is string && data.applicantCode.size() >= 2 && data.applicantCode.size() <= 40
+        && data.applicantCode.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.timestampLabel is string && data.timestampLabel.size() >= 1 && data.timestampLabel.size() <= 40
+        && data.robloxName is string && data.robloxName.size() >= 1 && data.robloxName.size() <= 80
+        && data.discordName is string && data.discordName.size() >= 1 && data.discordName.size() <= 80
+        && isOptionalString(data, 'robloxProfileUrl', 300)
+        && data.agency is string && data.agency.size() >= 1 && data.agency.size() <= 80
+        && isOptionalString(data, 'equipment', 120)
+        && data.status in ['รอตรวจสอบ', 'กำลังดำเนินการ', 'ผ่าน', 'ไม่ผ่าน', 'ยกเลิกการสมัคร']
+        && isOptionalString(data, 'initialRank', 80)
+        && isOptionalString(data, 'initialAffiliation', 120)
+        && isOptionalString(data, 'decisionBy', 100)
+        && isOptionalString(data, 'decisionNote', 300)
+        && isValidId(data.createdByUid)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMember(data) {
+      return data.keys().hasAll([
+          'memberCode', 'robloxName', 'discordName', 'agency', 'affiliation',
+          'rank', 'score', 'status', 'createdByUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'memberCode', 'robloxName', 'discordName', 'robloxProfileUrl', 'equipment',
+          'agency', 'affiliation', 'rank', 'score', 'status', 'sourceApplicantId',
+          'createdByUid', 'createdAt', 'updatedAt'
+        ])
+        && data.memberCode is string && data.memberCode.size() >= 2 && data.memberCode.size() <= 40
+        && data.memberCode.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.robloxName is string && data.robloxName.size() >= 1 && data.robloxName.size() <= 80
+        && data.discordName is string && data.discordName.size() >= 1 && data.discordName.size() <= 80
+        && isOptionalString(data, 'robloxProfileUrl', 300)
+        && isOptionalString(data, 'equipment', 120)
+        && data.agency is string && data.agency.size() >= 1 && data.agency.size() <= 80
+        && data.affiliation is string && data.affiliation.size() >= 1 && data.affiliation.size() <= 120
+        && data.rank is string && data.rank.size() >= 1 && data.rank.size() <= 80
+        && data.score is number && data.score >= 0 && data.score <= 100000
+        && data.status in ['สมาชิกประจำการ', 'พักการปฏิบัติหน้าที่', 'ปลดประจำการ']
+        && isOptionalString(data, 'sourceApplicantId', 128)
+        && isValidId(data.createdByUid)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidHistoryLog(data) {
+      return data.keys().hasAll([
+          'timestampLabel', 'robloxName', 'action', 'detail',
+          'performedBy', 'performedByRole', 'performedByUid', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'timestampLabel', 'robloxName', 'action', 'detail',
+          'performedBy', 'performedByRole', 'performedByUid', 'createdAt'
+        ])
+        && data.timestampLabel is string && data.timestampLabel.size() >= 1 && data.timestampLabel.size() <= 40
+        && data.robloxName is string && data.robloxName.size() >= 1 && data.robloxName.size() <= 80
+        && data.action in [
+          'อนุมัติผู้สมัคร',
+          'ไม่อนุมัติ',
+          'ปรับขั้น / เลื่อนยศ',
+          'อัปเดตคะแนน',
+          'แก้ไขข้อมูลสมาชิก',
+          'ลบสมาชิก',
+          'อนุมัติบัญชี Google',
+          'ปฏิเสธบัญชี Google',
+          'อัปเดตการตั้งค่า'
+        ]
+        && data.detail is string && data.detail.size() >= 1 && data.detail.size() <= 400
+        && data.performedBy is string && data.performedBy.size() >= 1 && data.performedBy.size() <= 100
+        && data.performedByRole in ['command', 'operations', 'directorate']
+        && isValidId(data.performedByUid)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSystemConfig(data) {
+      return data.keys().hasAll([
+          'agencies', 'ranks', 'affiliations', 'statuses',
+          'sheetsConnected', 'updatedByUid', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'agencies', 'ranks', 'affiliations', 'statuses',
+          'sheetsConnected', 'sheetsUrl', 'updatedByUid', 'updatedAt'
+        ])
+        && isBoundedStringArray(data.agencies, 30)
+        && isBoundedStringArray(data.ranks, 50)
+        && isBoundedStringArray(data.affiliations, 40)
+        && isBoundedStringArray(data.statuses, 20)
+        && data.sheetsConnected is bool
+        && isOptionalString(data, 'sheetsUrl', 300)
+        && isValidId(data.updatedByUid)
+        && data.updatedAt is timestamp;
+    }
+
+    // ------------------------------------------------------------------
+    // Collection Rules
+    // ------------------------------------------------------------------
+    match /execUsers/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (userId == request.auth.uid || isCommand());
+      allow list: if isCommand() && resource.data.status in ['pending', 'approved', 'rejected'];
+
+      allow create: if isSignedIn()
+        && isValidId(userId)
+        && isValidExecUser(incoming())
+        && incoming().uid == userId
+        && userId == request.auth.uid
+        && incoming().email == request.auth.token.email
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (isBootstrapCommand() && incoming().role == 'command' && incoming().status == 'approved')
+          || (incoming().role == 'pending' && incoming().status == 'pending')
+        );
+
+      allow update: if isSignedIn()
+        && isValidId(userId)
+        && isValidExecUser(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          existing().email != 'kingdomsongkla@gmail.com'
+          || (incoming().role == 'command' && incoming().status == 'approved')
+        )
+        && (
+          (isCommand() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'role', 'status', 'displayName', 'initials', 'photoURL',
+            'robloxName', 'discordName', 'agency',
+            'notifyNewApplicants', 'notifyGoogleRequests', 'updatedAt'
+          ]))
+          || (userId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'initials', 'photoURL',
+            'robloxName', 'discordName', 'agency',
+            'notifyNewApplicants', 'notifyGoogleRequests', 'updatedAt'
+          ]))
+        );
+
+      allow delete: if isCommand()
+        && isValidId(userId)
+        && userId != request.auth.uid
+        && existing().email != 'kingdomsongkla@gmail.com';
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (userId == request.auth.uid || isCommand());
+      allow list: if isCommand() && resource.data.status in ['pending', 'approved', 'rejected'];
+
+      allow create: if isSignedIn()
+        && isValidId(userId)
+        && isValidUserDoc(incoming())
+        && incoming().uid == userId
+        && userId == request.auth.uid
+        && incoming().email == request.auth.token.email
+        && incoming().requestedAt == request.time
+        && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time)
+        && (
+          (isOwner() && incoming().role == 'command' && incoming().status == 'approved')
+          || (incoming().role in ['', 'pending'] && incoming().status == 'pending')
+        );
+
+      allow update: if isSignedIn()
+        && isValidId(userId)
+        && isValidUserDoc(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().requestedAt == existing().requestedAt
+        && (!('updatedAt' in incoming()) || incoming().updatedAt == request.time)
+        && (
+          existing().email != 'kingdomsongkla@gmail.com'
+          || (incoming().role == 'command' && incoming().status == 'approved')
+        )
+        && (
+          (isCommand() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'role', 'status', 'displayName', 'initials', 'photoURL',
+            'robloxName', 'discordName', 'agency',
+            'notifyNewApplicants', 'notifyGoogleRequests', 'updatedAt'
+          ]))
+          || (userId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'initials', 'photoURL',
+            'robloxName', 'discordName', 'agency',
+            'notifyNewApplicants', 'notifyGoogleRequests', 'updatedAt'
+          ]))
+        );
+
+      allow delete: if isCommand()
+        && isValidId(userId)
+        && userId != request.auth.uid
+        && existing().email != 'kingdomsongkla@gmail.com';
+    }
+
+    match /adminAccounts/{accountId} {
+      allow get: if isCommand() && isValidId(accountId);
+      allow list: if isCommand() && resource.data.role in ['command', 'operations', 'directorate'];
+
+      allow create: if isCommand()
+        && isValidId(accountId)
+        && isValidAdminAccount(incoming())
+        && incoming().createdByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isCommand()
+        && isValidId(accountId)
+        && isValidAdminAccount(incoming())
+        && incoming().createdByUid == existing().createdByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          existing().email != 'kingdomsongkla@gmail.com'
+          || (incoming().role == 'command' && incoming().status == 'active')
+        )
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'username', 'displayName', 'email', 'role', 'status', 'updatedAt'
+        ]);
+
+      allow delete: if isCommand()
+        && isValidId(accountId)
+        && existing().email != 'kingdomsongkla@gmail.com';
+    }
+
+    match /applicants/{applicantId} {
+      allow get: if isApprovedExec() && isValidId(applicantId);
+      allow list: if isApprovedExec() && resource.data.status in ['รอตรวจสอบ', 'กำลังดำเนินการ', 'ผ่าน', 'ไม่ผ่าน', 'ยกเลิกการสมัคร'];
+
+      allow create: if isCommand()
+        && isValidId(applicantId)
+        && isValidApplicant(incoming())
+        && incoming().createdByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(applicantId)
+        && isValidApplicant(incoming())
+        && incoming().createdByUid == existing().createdByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isCommand() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'robloxName', 'discordName', 'robloxProfileUrl', 'agency', 'equipment',
+            'status', 'initialRank', 'initialAffiliation', 'decisionBy', 'decisionNote', 'updatedAt'
+          ]))
+          || (isOperations()
+            && existing().status in ['รอตรวจสอบ', 'กำลังดำเนินการ']
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'decisionBy', 'decisionNote', 'updatedAt'
+            ]))
+        );
+
+      allow delete: if isCommand() && isValidId(applicantId);
+    }
+
+    match /members/{memberId} {
+      allow get: if isApprovedExec() && isValidId(memberId);
+      allow list: if isApprovedExec() && resource.data.status in ['สมาชิกประจำการ', 'พักการปฏิบัติหน้าที่', 'ปลดประจำการ'];
+
+      allow create: if isCommand()
+        && isValidId(memberId)
+        && isValidMember(incoming())
+        && incoming().createdByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isCommand()
+        && isValidId(memberId)
+        && isValidMember(incoming())
+        && incoming().createdByUid == existing().createdByUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'robloxName', 'discordName', 'robloxProfileUrl', 'equipment',
+          'agency', 'affiliation', 'rank', 'score', 'status', 'updatedAt'
+        ]);
+
+      allow delete: if isCommand() && isValidId(memberId);
+    }
+
+    match /historyLogs/{logId} {
+      allow get: if isApprovedExec() && isValidId(logId);
+      allow list: if isApprovedExec() && resource.data.performedByRole in ['command', 'operations', 'directorate'];
+
+      allow create: if isSignedIn()
+        && isValidId(logId)
+        && isValidHistoryLog(incoming())
+        && incoming().performedByUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && (
+          (isCommand() && incoming().performedByRole == 'command')
+          || (isOperations() && incoming().performedByRole == 'operations')
+        );
+
+      allow update, delete: if false;
+    }
+
+    match /systemConfig/{configId} {
+      allow get: if isApprovedExec() && isValidId(configId);
+      allow list: if isApprovedExec() && resource.data.sheetsConnected is bool;
+
+      allow create: if isCommand()
+        && isValidId(configId)
+        && isValidSystemConfig(incoming())
+        && incoming().updatedByUid == request.auth.uid
+        && incoming().updatedAt == request.time;
+
+      allow update: if isCommand()
+        && isValidId(configId)
+        && isValidSystemConfig(incoming())
+        && incoming().updatedByUid == request.auth.uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'agencies', 'ranks', 'affiliations', 'statuses',
+          'sheetsConnected', 'sheetsUrl', 'updatedByUid', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+    function isValidRolePermissionMap(m) {
+      return m is map
+        && m.keys().hasAll([
+          'viewDashboard', 'decideApplicants', 'setInitialRank',
+          'editMembersAndScore', 'promoteMembers', 'deleteMembers',
+          'manageSystemSettings'
+        ])
+        && m.keys().hasOnly([
+          'viewDashboard', 'decideApplicants', 'setInitialRank',
+          'editMembersAndScore', 'promoteMembers', 'deleteMembers',
+          'manageSystemSettings'
+        ])
+        && m.viewDashboard is bool
+        && m.decideApplicants is bool
+        && m.setInitialRank is bool
+        && m.editMembersAndScore is bool
+        && m.promoteMembers is bool
+        && m.deleteMembers is bool
+        && m.manageSystemSettings is bool;
+    }
+
+    match /rolePermissions/{configId} {
+      allow get: if isApprovedExec() && configId == 'matrix';
+      allow list: if false;
+
+      allow create, update: if isCommand()
+        && configId == 'matrix'
+        && incoming().keys().hasAll(['command', 'operations', 'directorate', 'updatedByUid', 'updatedAt'])
+        && incoming().keys().hasOnly(['command', 'operations', 'directorate', 'updatedByUid', 'updatedAt'])
+        && isValidRolePermissionMap(incoming().command)
+        && incoming().command.viewDashboard == true
+        && incoming().command.decideApplicants == true
+        && incoming().command.setInitialRank == true
+        && incoming().command.editMembersAndScore == true
+        && incoming().command.promoteMembers == true
+        && incoming().command.deleteMembers == true
+        && incoming().command.manageSystemSettings == true
+        && isValidRolePermissionMap(incoming().operations)
+        && incoming().operations.manageSystemSettings == false
+        && isValidRolePermissionMap(incoming().directorate)
+        && incoming().directorate.manageSystemSettings == false
+        && incoming().updatedByUid == request.auth.uid
+        && incoming().updatedAt == request.time;
+
+      allow delete: if false;
+    }
+  }
+}

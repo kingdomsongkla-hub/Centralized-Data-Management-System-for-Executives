@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รายละเอียดสมาชิก · Firebase — RTN &amp; RTP Executive Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6628e75bbd29b6ad===../../design-systems/executive-glass/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-container': '#1E3A8A',
+        'on-primary-container': '#DBEAFE',
+        'canvas-slate': '#0F172A',
+        'canvas-navy': '#1E3A8A',
+        'canvas-ocean': '#0C4A6E',
+        'accent-cyan': '#38BDF8',
+        'on-accent-cyan': '#0F172A',
+        'background': '#0F172A',
+        'on-background': '#F8FAFC',
+        'surface': '#15223E',
+        'on-surface': '#F8FAFC',
+        'surface-container-low': '#121C33',
+        'surface-container': '#1E293B',
+        'surface-container-high': '#28354E',
+        'on-surface-variant': '#CBD5E1',
+        'outline': '#475569',
+        'outline-variant': '#334155',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'warning': '#92400E',
+        'on-warning': '#FEF3C7',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'status-pending-bg': '#451A03',
+        'on-status-pending': '#FDE68A',
+        'status-progress-bg': '#0C4A6E',
+        'on-status-progress': '#BAE6FD',
+        'status-approved-bg': '#064E3B',
+        'on-status-approved': '#A7F3D0',
+        'status-rejected-bg': '#7F1D1D',
+        'on-status-rejected': '#FECACA',
+        'status-cancelled-bg': '#334155',
+        'on-status-cancelled': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Thai"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .mesh-bg { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0c4a6e 100%); }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 16px 36px -12px rgba(2, 6, 23, 0.45);
+    }
+    .glass-pill { background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255, 255, 255, 0.18); }
+    .glass-input { background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255, 255, 255, 0.18); }
+  </style>
+</head>
+<body class="min-h-screen mesh-bg text-on-surface font-body relative overflow-x-hidden">
+
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-primary/35 blur-3xl"></div>
+    <div class="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-accent-cyan/20 blur-3xl"></div>
+  </div>
+
+  <div class="relative z-10 min-h-screen flex p-0 lg:p-gutter-lg gap-gutter-lg">
+    <div id="sidebar-backdrop" hidden onclick="toggleSidebar()" class="fixed inset-0 bg-canvas-slate/70 z-30 lg:hidden"></div>
+
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 lg:top-gutter-lg left-0 z-40 w-[268px] min-h-screen lg:min-h-[calc(100vh-32px)] glass-panel lg:rounded-lg flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter shrink-0">
+      <div>
+        <div class="h-16 px-gutter-xl flex items-center gap-gutter-md border-b border-outline-variant/40">
+          <div class="w-9 h-9 rounded bg-primary/40 border border-accent-cyan/40 text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">shield_person</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">RTN &amp; RTP</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-accent-cyan">Executive Portal</p>
+          </div>
+        </div>
+
+        <nav aria-label="เมนูผู้บริหาร" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-on-surface-variant hover:bg-surface/40 hover:text-on-surface font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">dashboard</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">ภาพรวมผู้บริหาร</span>
+          </a>
+          <a href="#applicants" class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-md rounded text-on-surface-variant hover:bg-surface/40 hover:text-on-surface font-label transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md">assignment_ind</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">คิวผู้สมัคร</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-status-approved-bg text-on-status-approved">Sheets</span>
+          </a>
+          <a href="#members" aria-current="page" class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-md rounded bg-primary/80 border border-accent-cyan/30 text-on-primary font-label">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md">groups</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">ฐานข้อมูลสมาชิก</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-status-pending-bg text-on-status-pending">Firebase</span>
+          </a>
+          <a href="#history" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-on-surface-variant hover:bg-surface/40 hover:text-on-surface font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">history</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">ประวัติการดำเนินการ</span>
+          </a>
+          <a href="#settings" class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-md rounded text-on-surface-variant hover:bg-surface/40 hover:text-on-surface font-label transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md">settings</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">ตั้งค่าระบบ</span>
+            </span>
+            <span class="material-symbols-outlined text-body-md text-accent-cyan">verified_user</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant/40">
+        <div class="glass-pill rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-label text-label-md">ธก</div>
+            <div class="min-w-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">พล.ร.ต. ธนกร</p>
+              <span id="sidebar-role-badge" data-design-text-token="label-sm" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">ระดับสั่งการ · Command</span>
+            </div>
+          </div>
+          <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded glass-pill hover:bg-error hover:text-on-error text-on-surface-variant transition-colors duration-state-change font-label">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md" class="text-label-md">ออกจากระบบ</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0 gap-gutter-lg p-gutter-md lg:p-0">
+      <header class="sticky top-gutter-md lg:top-gutter-lg z-20 min-h-[64px] glass-panel rounded-md px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" aria-label="เปิดเมนูนำทาง" onclick="toggleSidebar()" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded glass-pill text-on-surface">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+          <a href="#members" class="inline-flex items-center justify-center w-9 h-9 rounded glass-pill hover:bg-surface/40 text-on-surface shrink-0" aria-label="กลับหน้ารายชื่อสมาชิก">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface truncate">รายละเอียดสมาชิก (Member Details)</h1>
+          <span data-design-text-token="label-sm" class="hidden sm:inline-flex px-gutter-md py-gutter-xs rounded-full bg-status-pending-bg text-on-status-pending font-label text-label-sm">Firebase</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="glass-pill rounded-full px-gutter-md py-gutter-xs inline-flex items-center gap-gutter-xs" aria-label="สถานะระดับสิทธิ์ของคุณ">
+            <span class="material-symbols-outlined text-body-md text-accent-cyan" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">ระดับสั่งการ · Command</span>
+          </div>
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm glass-pill hover:bg-surface/40 text-on-surface rounded font-label">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-md" class="text-label-md hidden sm:inline">รีเฟรช</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Frosted Lock Banner for Non-Command Roles -->
+        <div id="lock-banner" hidden class="glass-panel rounded-md p-gutter-lg border border-on-status-pending/40 flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-status-pending-bg text-on-status-pending flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg">lock</span>
+          </div>
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">โหมดดูข้อมูลเท่านั้น (Read-Only Profile)</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">การปรับขั้น/ลดยศ แก้ไขคะแนน หรือลบสมาชิก อนุญาตเฉพาะผู้บริหาร <span class="text-on-status-pending font-label">ระดับสั่งการ (Command)</span> เท่านั้น</p>
+          </div>
+        </div>
+
+        <!-- Two-Column Glass Profile & Promote/Edit Form -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Left Column: Profile Summary -->
+          <section class="lg:col-span-5 glass-panel rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-gutter-lg pb-gutter-lg border-b border-outline-variant/40">
+              <div class="w-14 h-14 rounded-full bg-primary/80 border border-accent-cyan/40 text-on-primary flex items-center justify-center font-headline text-headline-md shrink-0">สช</div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface truncate">Somchai_RTN</h2>
+                  <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-status-approved-bg text-on-status-approved font-label text-label-sm">สมาชิกประจำการ</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Discord: somchai_navy</p>
+              </div>
+            </div>
+
+            <dl class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-outline-variant/25">
+                <dt class="font-label text-label-md text-on-surface-variant">Firebase ID</dt>
+                <dd class="font-mono text-mono-sm text-accent-cyan">MBR-RTN-0042</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-outline-variant/25">
+                <dt class="font-label text-label-md text-on-surface-variant">Roblox Profile</dt>
+                <dd><a href="#profile" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-accent-cyan hover:underline">เปิดโปรไฟล์ Roblox <span class="material-symbols-outlined text-body-md">open_in_new</span></a></dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-outline-variant/25">
+                <dt class="font-label text-label-md text-on-surface-variant">อุปกรณ์ที่ใช้งาน</dt>
+                <dd class="font-body text-body-md text-on-surface">PC / Microphone</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-outline-variant/25">
+                <dt class="font-label text-label-md text-on-surface-variant">หน่วยงาน (Agency)</dt>
+                <dd class="font-body text-body-md text-on-surface">Royal Thai Navy</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs border-b border-outline-variant/25">
+                <dt class="font-label text-label-md text-on-surface-variant">ยศปัจจุบัน / สังกัด</dt>
+                <dd class="font-body text-body-md text-on-surface">เรือตรี · กองเรือยุทธการ</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-md py-gutter-xs">
+                <dt class="font-label text-label-md text-on-surface-variant">คะแนนปฏิบัติหน้าที่</dt>
+                <dd class="font-mono text-mono-sm text-accent-cyan tabular-nums">940 pts</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Right Column: Promote/Demote & Edit Form -->
+          <section class="lg:col-span-7 glass-panel rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant/40">
+                <div>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">จัดการข้อมูลและปรับขั้น / เลื่อนยศ</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">ข้อมูลจะถูกบันทึกลงฐานข้อมูล Firebase และบันทึกลง History Log อัตโนมัติ</p>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-accent-cyan">military_tech</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">Name in Roblox</span>
+                  <input type="text" value="Somchai_RTN" class="edit-field glass-input w-full px-gutter-md py-gutter-sm rounded text-body-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">Name in Discord</span>
+                  <input type="text" value="somchai_navy" class="edit-field glass-input w-full px-gutter-md py-gutter-sm rounded text-body-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+                  <span class="font-label text-label-md text-on-surface-variant">Roblox Profile URL</span>
+                  <input type="url" value="https://www.roblox.com/users/4829103/profile" class="edit-field glass-input w-full px-gutter-md py-gutter-sm rounded text-body-md text-on-surface">
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">อุปกรณ์ (Gaming Equipment)</span>
+                  <select class="edit-field glass-input w-full px-gutter-md py-gutter-sm rounded text-body-md text-on-surface">
+                    <option class="bg-surface text-on-surface" selected>PC / Microphone</option>
+                    <option class="bg-surface text-on-surface">PC Only</option>
+                    <option class="bg-surface text-on-surface">Mobile / Tablet</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">หน่วยงาน (Agency)</span>
+                  <select class="edit-field glass-input w-full px-gutter-md py-gutter-sm rounded text-body-md text-on-surface">
+                    <option class="bg-surface text-on-surface" selected>Royal Thai Navy</option>
+                    <option class="bg-surface text-on-surface">Royal Thai Police</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">สังกัด (Affiliation)</span>
+                  <select class="edit-field glass-input w-full px-gutter-md py-gutter-sm rounded text-body-md text-on-surface">
+                    <option class="bg-surface text-on-surface" selected>กองเรือยุทธการ</option>
+                    <option class="bg-surface text-on-surface">หน่วยบัญชาการนาวิกโยธิน</option>
+                    <option class="bg-surface text-on-surface">กองบัญชาการตำรวจนครบาล</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface-variant">ยศ (Rank · Promote/Demote)</span>
+                  <select class="edit-field glass-input w-full px-gutter-md py-gutter-sm rounded text-body-md text-on-surface">
+                    <option class="bg-surface text-on-surface">จ่าเอก</option>
+                    <option class="bg-surface text-on-surface" selected>เรือตรี</option>
+                    <option class="bg-surface text-on-surface">เรือโท</option>
+                    <option class="bg-surface text-on-surface">เรือเอก</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+                  <span class="font-label text-label-md text-on-surface-variant">คะแนนปฏิบัติหน้าที่ (Score)</span>
+                  <input type="number" value="940" class="edit-field glass-input w-full px-gutter-md py-gutter-sm rounded font-mono text-body-md text-accent-cyan">
+                </label>
+              </div>
+            </div>
+
+            <div id="command-footer" class="pt-gutter-lg border-t border-outline-variant/40 flex flex-wrap items-center justify-between gap-gutter-md">
+              <button type="button" onclick="toggleDeleteModal(true)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-status-rejected-bg hover:bg-error text-on-status-rejected hover:text-on-error font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md">delete</span>
+                <span>ลบสมาชิก</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md">save</span>
+                <span>บันทึกการแก้ไข / ปรับขั้น</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Frosted Delete Confirmation Modal -->
+  <div id="delete-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-canvas-slate/75">
+    <div class="glass-panel rounded-lg max-w-md w-full p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start gap-gutter-md">
+        <div class="w-10 h-10 rounded-full bg-status-rejected-bg text-on-status-rejected flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg">warning</span>
+        </div>
+        <div>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">ยืนยันการลบสมาชิก</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">ต้องการลบข้อมูล <span class="text-on-surface font-label">Somchai_RTN</span> ออกจากฐานข้อมูล Firebase หรือไม่? การกระทำนี้จะถูกบันทึกใน History Log</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-md">
+        <button type="button" onclick="toggleDeleteModal(false)" class="px-gutter-lg py-gutter-sm rounded glass-pill hover:bg-surface/40 text-on-surface font-label text-label-md">ยกเลิก</button>
+        <button type="button" onclick="toggleDeleteModal(false)" class="px-gutter-lg py-gutter-sm rounded bg-error hover:bg-status-rejected-bg text-on-error font-label text-label-md">ยืนยันลบสมาชิก</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const s = document.getElementById('app-sidebar');
+      const b = document.getElementById('sidebar-backdrop');
+      const closed = s.classList.contains('-translate-x-full');
+      s.classList.toggle('-translate-x-full', !closed);
+      b.hidden = !closed;
+    }
+    function toggleDeleteModal(open) {
+      document.getElementById('delete-modal').hidden = !open;
+    }
+    function setRole(role, btn) {
+      document.querySelectorAll('.role-btn').forEach(el => {
+        el.className = 'role-btn px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md';
+      });
+      btn.className = 'role-btn px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md';
+      const labels = { command: 'ระดับสั่งการ · Command', operations: 'ระดับปฏิบัติการ · Operations', directorate: 'ระดับอำนวยการ · Read-Only' };
+      document.getElementById('sidebar-role-badge').textContent = labels[role];
+      const isCmd = role === 'command';
+      document.getElementById('lock-banner').hidden = isCmd;
+      document.getElementById('command-footer').hidden = !isCmd;
+      document.querySelectorAll('.edit-field').forEach(el => {
+        el.disabled = !isCmd;
+        el.classList.toggle('opacity-60', !isCmd);
+      });
+    }
+  </script>
+
+
+</body></html>
