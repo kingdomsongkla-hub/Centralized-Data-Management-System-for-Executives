@@ -31,15 +31,18 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { LoginScreen } from './components/LoginScreen';
 import { PendingApprovalScreen } from './components/PendingApprovalScreen';
 import { AppShell } from './components/AppShell';
+import { HomeScreen } from './components/HomeScreen';
 import { DashboardScreen } from './components/DashboardScreen';
 import { ApplicantsScreen } from './components/ApplicantsScreen';
 import { MembersScreen } from './components/MembersScreen';
 import { MemberDetailScreen } from './components/MemberDetailScreen';
 import { HistoryLogScreen } from './components/HistoryLogScreen';
+import { OfficialReportScreen } from './components/OfficialReportScreen';
 import { SettingsScreen } from './components/SettingsScreen';
 import { RolePermissionsScreen } from './components/RolePermissionsScreen';
 import { ProfileSettingsScreen } from './components/ProfileSettingsScreen';
 import { AccessMatrixScreen } from './components/AccessMatrixScreen';
+import { IdlePrivacyLock } from './components/IdlePrivacyLock';
 import {
   DEFAULT_APPS_SCRIPT_URL,
   DEFAULT_CONFIG,
@@ -71,8 +74,9 @@ function PortalApp() {
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
 
-  const [activeScreen, setActiveScreen] = useState<ScreenId>('dashboard');
+  const [activeScreen, setActiveScreen] = useState<ScreenId>('home');
   const [previewRole, setPreviewRole] = useState<ActiveRole | null>(null);
+  const [isIdleLocked, setIsIdleLocked] = useState(false);
 
   const [applicants, setApplicants] = useState<ApplicantRecord[]>([]);
   const [members, setMembers] = useState<MemberRecord[]>([]);
@@ -404,7 +408,7 @@ function PortalApp() {
           setProfile(loaded);
           if (loaded.status === 'approved' && loaded.role && loaded.role !== 'pending') {
             if (user.emailVerified && isOwnerEmail(user.email)) {
-              setActiveScreen('dashboard');
+              setActiveScreen('home');
             }
             await loadPortalData(loaded);
           }
@@ -433,7 +437,7 @@ function PortalApp() {
     try {
       const cred = await signInWithPopup(auth, googleProvider);
       if (cred.user.emailVerified && isOwnerEmail(cred.user.email)) {
-        setActiveScreen('dashboard');
+        setActiveScreen('home');
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -447,9 +451,44 @@ function PortalApp() {
 
   const handleSignOut = async () => {
     await signOut(auth);
-    setActiveScreen('dashboard');
+    setActiveScreen('home');
     setPreviewRole(null);
+    setIsIdleLocked(false);
   };
+
+  // 5-minute Idle Privacy Lock (Exec 10)
+  useEffect(() => {
+    if (!fbUser || !profile || profile.status !== 'approved' || !profile.role || profile.role === 'pending') {
+      setIsIdleLocked(false);
+      return;
+    }
+    const IDLE_LIMIT_MS = 5 * 60 * 1000;
+    let timerId: number | null = null;
+
+    const resetTimer = () => {
+      if (isIdleLocked) return;
+      if (timerId !== null) window.clearTimeout(timerId);
+      timerId = window.setTimeout(() => {
+        setIsIdleLocked(true);
+      }, IDLE_LIMIT_MS);
+    };
+
+    const events: Array<keyof WindowEventMap> = [
+      'mousemove',
+      'mousedown',
+      'keydown',
+      'touchstart',
+      'scroll',
+      'click',
+    ];
+    events.forEach((evt) => window.addEventListener(evt, resetTimer, { passive: true }));
+    resetTimer();
+
+    return () => {
+      if (timerId !== null) window.clearTimeout(timerId);
+      events.forEach((evt) => window.removeEventListener(evt, resetTimer));
+    };
+  }, [fbUser, profile, isIdleLocked]);
 
   const handleRefresh = async () => {
     if (!fbUser) return;
@@ -1269,6 +1308,10 @@ function PortalApp() {
     ScreenId,
     { title: string; badge: { label: string; className: string }; maxWidth?: string }
   > = {
+    home: {
+      title: 'หน้าแรก · ศูนย์รวมเมนู (Home)',
+      badge: { label: 'Executive Hub', className: 'bg-primary-container text-on-primary-container' },
+    },
     dashboard: {
       title: 'ภาพรวมผู้บริหาร (Dashboard)',
       badge: { label: 'Sheets + Firebase', className: 'bg-status-progress-bg text-on-status-progress' },
@@ -1288,6 +1331,11 @@ function PortalApp() {
     history: {
       title: 'ประวัติการดำเนินการ (History Log)',
       badge: { label: 'Firebase', className: 'bg-status-pending-bg text-on-status-pending' },
+    },
+    'official-report': {
+      title: 'ส่วนเอกสารราชการ (Official Documents)',
+      badge: { label: 'ฟอนต์สารบรรณ · Sarabun', className: 'bg-primary-container text-on-primary-container' },
+      maxWidth: 'max-w-6xl',
     },
     settings: {
       title: 'ตั้งค่าระบบ (Settings)',
@@ -1311,6 +1359,7 @@ function PortalApp() {
   const currentMeta = screenMeta[activeScreen];
 
   return (
+    <>
     <AppShell
       activeScreen={activeScreen}
       onNavigate={setActiveScreen}
@@ -1322,6 +1371,7 @@ function PortalApp() {
       onRefresh={handleRefresh}
       refreshing={dataLoading}
       onSignOut={handleSignOut}
+      onLockNow={() => setIsIdleLocked(true)}
       maxWidthClass={currentMeta.maxWidth}
       pendingApplicantsCount={pendingApplicantsCount}
       pendingGoogleCount={pendingUsers.length}
@@ -1350,6 +1400,19 @@ function PortalApp() {
             <X className="w-4 h-4" />
           </button>
         </div>
+      )}
+
+      {activeScreen === 'home' && (
+        <HomeScreen
+          profile={profile}
+          effectiveRole={effectiveRole}
+          pendingApplicantsCount={pendingApplicantsCount}
+          totalMembersCount={members.length}
+          historyCount={historyLogs.length}
+          pendingGoogleCount={pendingUsers.length}
+          onNavigate={setActiveScreen}
+          onLockNow={() => setIsIdleLocked(true)}
+        />
       )}
 
       {activeScreen === 'dashboard' && (
@@ -1412,6 +1475,15 @@ function PortalApp() {
         <HistoryLogScreen logs={historyLogs} loading={dataLoading} />
       )}
 
+      {activeScreen === 'official-report' && (
+        <OfficialReportScreen
+          members={members}
+          agencies={config.agencies}
+          profile={profile}
+          effectiveRole={effectiveRole}
+        />
+      )}
+
       {activeScreen === 'settings' && (
         <SettingsScreen
           effectiveRole={effectiveRole}
@@ -1458,6 +1530,13 @@ function PortalApp() {
         />
       )}
     </AppShell>
+    {isIdleLocked && (
+      <IdlePrivacyLock
+        onContinue={() => setIsIdleLocked(false)}
+        onSignOut={handleSignOut}
+      />
+    )}
+    </>
   );
 }
 

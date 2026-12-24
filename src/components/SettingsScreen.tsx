@@ -285,7 +285,7 @@ export function SettingsScreen({
                     const isRowBusy = busyUserId === user.uid;
                     const chosenRole = selectedRoles[user.uid] || '';
                     return (
-                      <tr key={user.uid} className="hover:bg-surface/30 transition-colors">
+                      <tr key={user.uid} className="hover:bg-surface-container/70 transition-colors">
                         <td className="px-4 py-3 whitespace-nowrap">
                           <div className="flex items-center gap-3">
                             <div className="w-9 h-9 rounded-full bg-primary/80 border border-accent-cyan/40 text-on-primary flex items-center justify-center text-xs font-medium shrink-0 overflow-hidden">
@@ -415,7 +415,7 @@ export function SettingsScreen({
                 type="button"
                 disabled={!isCommand || syncingSheets}
                 onClick={() => void onSyncFromSheets('organize')}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl glass-pill hover:bg-surface/40 text-on-surface text-xs font-medium whitespace-nowrap disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl glass-pill hover:bg-primary-container/50 text-on-surface text-xs font-medium whitespace-nowrap disabled:opacity-50"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${syncingSheets ? 'animate-spin' : ''}`} />
                 <span>{syncingSheets ? 'กำลังซิงก์...' : 'ซิงก์ทันที'}</span>
@@ -488,10 +488,10 @@ export function SettingsScreen({
               </thead>
               <tbody className="divide-y divide-outline-variant/30">
                 {/* Pinned Permanent Owner Account */}
-                <tr className="bg-amber-500/[0.06] hover:bg-amber-500/[0.1] transition-colors">
+                <tr className="bg-status-pending-bg/45 hover:bg-status-pending-bg/65 transition-colors">
                   <td className="px-4 py-3.5 whitespace-nowrap">
                     <div className="flex flex-col gap-0.5">
-                      <span className="font-mono text-xs font-semibold text-amber-200">
+                      <span className="font-mono text-xs font-semibold text-on-status-pending">
                         {OWNER_EMAIL}
                       </span>
                       <span className="text-[11px] text-on-surface-variant">
@@ -504,8 +504,8 @@ export function SettingsScreen({
                       <span className="text-sm font-semibold text-on-surface">
                         เจ้าของระบบ (Super Admin)
                       </span>
-                      <span className="owner-badge-glow inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-white text-[11px] font-semibold whitespace-nowrap">
-                        <Crown className="w-3 h-3 text-amber-200 shrink-0" />
+                      <span className="owner-badge-glow inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-on-primary text-[11px] font-semibold whitespace-nowrap">
+                        <Crown className="w-3 h-3 text-status-pending-bg shrink-0" />
                         <span>ระดับสั่งการ · เจ้าของระบบ (Owner)</span>
                       </span>
                     </div>
@@ -523,13 +523,13 @@ export function SettingsScreen({
                         </option>
                       </select>
                       <Lock
-                        className="w-3.5 h-3.5 text-amber-300 shrink-0"
+                        className="w-3.5 h-3.5 text-on-status-pending shrink-0"
                         aria-label="ล็อกระดับสิทธิ์"
                       />
                     </div>
                   </td>
                   <td className="px-4 py-3.5 whitespace-nowrap text-right">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-200 text-xs font-medium whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-status-pending-bg border border-warning/40 text-on-status-pending text-xs font-medium whitespace-nowrap">
                       <Lock className="w-3.5 h-3.5 shrink-0" />
                       <span>ป้องกันการลบ</span>
                     </span>
@@ -544,7 +544,7 @@ export function SettingsScreen({
                       ? user.role
                       : 'directorate';
                   return (
-                    <tr key={`usr-${user.uid}`} className="hover:bg-surface/30 transition-colors">
+                    <tr key={`usr-${user.uid}`} className="hover:bg-surface-container/70 transition-colors">
                       <td className="px-4 py-3 whitespace-nowrap">
                         <div className="flex items-center gap-2.5">
                           <div className="w-8 h-8 rounded-full bg-primary/80 border border-accent-cyan/40 text-on-primary flex items-center justify-center text-[11px] font-medium shrink-0 overflow-hidden">
@@ -616,7 +616,7 @@ export function SettingsScreen({
                   </tr>
                 ) : (
                   nonOwnerAccounts.map((acc) => (
-                    <tr key={acc.id} className="hover:bg-surface/30 transition-colors">
+                    <tr key={acc.id} className="hover:bg-surface-container/70 transition-colors">
                       <td className="px-4 py-3 whitespace-nowrap">
                         <div className="flex flex-col gap-0.5">
                           <span className="font-mono text-xs text-accent-cyan">{acc.username}</span>
@@ -862,7 +862,7 @@ export function SettingsScreen({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-canvas-slate/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-canvas-slate/40 backdrop-blur-sm flex items-center justify-center p-4"
         >
           <form
             onSubmit={handleCreateAdmin}

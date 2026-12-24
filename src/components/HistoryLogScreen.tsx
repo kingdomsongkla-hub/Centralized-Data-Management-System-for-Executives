@@ -129,7 +129,7 @@ export function HistoryLogScreen({ logs, loading }: HistoryLogScreenProps) {
                 Array.from({ length: 4 }).map((_, idx) => (
                   <tr key={idx}>
                     <td colSpan={5} className="px-4 py-4">
-                      <div className="h-5 rounded bg-surface/50 animate-pulse" />
+                      <div className="h-5 rounded bg-surface-container animate-pulse" />
                     </td>
                   </tr>
                 ))
@@ -144,7 +144,7 @@ export function HistoryLogScreen({ logs, loading }: HistoryLogScreenProps) {
                 </tr>
               ) : (
                 filtered.map((log) => (
-                  <tr key={log.id} className="hover:bg-surface/30 transition-colors">
+                  <tr key={log.id} className="hover:bg-surface-container/70 transition-colors">
                     <td className="px-4 py-3 whitespace-nowrap">
                       <span className="font-mono text-xs text-on-surface-variant tabular-nums">
                         {log.timestampLabel}

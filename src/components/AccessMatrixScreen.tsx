@@ -226,7 +226,7 @@ export function AccessMatrixScreen({
               {rows.map((row) => {
                 const Icon = row.icon;
                 return (
-                  <tr key={row.title} className="hover:bg-surface/30 transition-colors">
+                  <tr key={row.title} className="hover:bg-surface-container/70 transition-colors">
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-2.5">
                         <Icon className={`w-4 h-4 shrink-0 ${row.iconColor}`} />

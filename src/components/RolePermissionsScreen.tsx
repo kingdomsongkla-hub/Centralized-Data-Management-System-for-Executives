@@ -81,16 +81,16 @@ function ToggleSwitch({ checked, disabled = false, label, onToggle }: ToggleSwit
       aria-label={label}
       disabled={disabled}
       onClick={disabled ? undefined : onToggle}
-      className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent-cyan/40 ${
+      className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary/30 ${
         checked
-          ? 'bg-primary border-accent-cyan'
-          : 'bg-outline-variant/85 border-white/20'
-      } ${disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer hover:brightness-110'}`}
+          ? 'bg-primary border-primary'
+          : 'bg-outline/70 border-outline'
+      } ${disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer hover:brightness-105'}`}
     >
       <span
         aria-hidden="true"
-        className={`inline-block h-[18px] w-[18px] rounded-full transition-transform duration-200 ${
-          checked ? 'translate-x-[22px] bg-white' : 'translate-x-[2px] bg-on-surface-variant'
+        className={`inline-block h-[18px] w-[18px] rounded-full shadow-sm transition-transform duration-200 ${
+          checked ? 'translate-x-[22px] bg-white' : 'translate-x-[2px] bg-white'
         }`}
       />
     </button>
@@ -265,7 +265,7 @@ export function RolePermissionsScreen({
             </thead>
             <tbody className="divide-y divide-outline-variant/30">
               {CAPABILITY_ROWS.map((row) => (
-                <tr key={row.key} className="hover:bg-surface/30 transition-colors">
+                <tr key={row.key} className="hover:bg-surface-container/70 transition-colors">
                   <td className="px-5 py-3.5">
                     <p className="text-sm font-medium text-on-surface">{row.title}</p>
                     <p className="text-xs text-on-surface-variant mt-0.5">{row.description}</p>
@@ -315,7 +315,7 @@ export function RolePermissionsScreen({
               type="button"
               onClick={handleResetDefaults}
               disabled={saving}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl glass-pill hover:bg-surface/40 text-on-surface text-xs font-medium transition-colors disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl glass-pill hover:bg-primary-container/50 text-on-surface text-xs font-medium transition-colors disabled:opacity-60"
             >
               <RotateCcw className="w-4 h-4" />
               <span>คืนค่าเริ่มต้น</span>

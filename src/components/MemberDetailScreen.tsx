@@ -384,7 +384,7 @@ export function MemberDetailScreen({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-canvas-slate/75 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-canvas-slate/40 backdrop-blur-sm"
         >
           <div className="glass-panel-lg rounded-[20px] max-w-md w-full p-6 flex flex-col gap-5">
             <div className="flex items-start gap-3">
@@ -404,7 +404,7 @@ export function MemberDetailScreen({
               <button
                 type="button"
                 onClick={() => setDeleteOpen(false)}
-                className="px-4 py-2 rounded-xl glass-pill hover:bg-surface/40 text-on-surface text-xs font-medium"
+                className="px-4 py-2 rounded-xl glass-pill hover:bg-primary-container/50 text-on-surface text-xs font-medium"
               >
                 ยกเลิก
               </button>

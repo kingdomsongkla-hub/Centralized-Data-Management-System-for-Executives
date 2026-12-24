@@ -50,11 +50,13 @@ export type HistoryAction =
   | 'อัปเดตการตั้งค่า';
 
 export type ScreenId =
+  | 'home'
   | 'dashboard'
   | 'applicants'
   | 'members'
   | 'member-detail'
   | 'history'
+  | 'official-report'
   | 'settings'
   | 'role-permissions'
   | 'profile'

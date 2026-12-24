@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Hourglass, LogOut, RefreshCw, ShieldCheck } from 'lucide-react';
+import { Hourglass, LogOut, RefreshCw } from 'lucide-react';
 import type { ExecUser } from '../types/portal';
 
 interface PendingApprovalScreenProps {
@@ -32,25 +32,34 @@ export function PendingApprovalScreen({
   return (
     <div className="min-h-screen mesh-bg text-on-surface relative overflow-x-hidden flex items-center justify-center p-4 sm:p-6">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary/40 blur-3xl" />
-        <div className="absolute bottom-0 -right-20 w-96 h-96 rounded-full bg-accent-cyan/25 blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-info/20 blur-3xl" />
+        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary/15 blur-3xl" />
+        <div className="absolute bottom-0 -right-20 w-96 h-96 rounded-full bg-accent-cyan/15 blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-info/10 blur-3xl" />
+        <img
+          src="/assets/aistudio/_____________________________________________________instagram_post_4a3d324c.png"
+          alt=""
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] max-w-[85vw] opacity-[0.06] select-none"
+        />
       </div>
 
       <main className="relative z-10 w-full max-w-lg">
         <div className="glass-panel-lg rounded-[20px] overflow-hidden">
           <div className="p-6 sm:p-8 flex flex-col items-center text-center gap-4">
             {/* Brand Header */}
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-primary/40 border border-accent-cyan/40 text-on-primary flex items-center justify-center">
-                <ShieldCheck className="w-4 h-4" />
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-primary-container border border-accent-cyan/35 overflow-hidden shrink-0">
+                <img
+                  src="/assets/aistudio/_____________________________________________________instagram_post_4a3d324c.png"
+                  alt="ตราสัญลักษณ์เว็บไซต์"
+                  className="w-full h-full object-cover"
+                />
               </div>
-              <span className="text-xs font-medium text-accent-cyan">RTN &amp; RTP Executive Portal</span>
+              <span className="text-xs font-semibold text-primary">RTN &amp; RTP Executive Portal</span>
             </div>
 
             {/* Google Profile Avatar */}
             <div className="relative mt-1">
-              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-accent-cyan border-2 border-white/40 flex items-center justify-center text-on-primary text-2xl font-semibold btn-glow overflow-hidden">
+              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-accent-cyan border-2 border-surface flex items-center justify-center text-on-primary text-2xl font-semibold btn-glow overflow-hidden">
                 {profile.photoURL && !imgFailed ? (
                   <img
                     src={profile.photoURL}
@@ -63,7 +72,7 @@ export function PendingApprovalScreen({
                   <span>{profile.initials || 'ผบ'}</span>
                 )}
               </div>
-              <div className="w-7 h-7 rounded-full bg-white border-2 border-canvas-slate flex items-center justify-center absolute -bottom-1 -right-1 shadow">
+              <div className="w-7 h-7 rounded-full bg-white border-2 border-outline-variant flex items-center justify-center absolute -bottom-1 -right-1 shadow">
                 <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     fill="#4285F4"
@@ -88,7 +97,7 @@ export function PendingApprovalScreen({
             {/* Name & Email */}
             <div className="flex flex-col gap-1">
               <h1 className="text-xl font-semibold text-on-surface">{profile.displayName}</h1>
-              <p className="font-mono text-xs text-accent-cyan">{profile.email}</p>
+              <p className="font-mono text-xs text-primary">{profile.email}</p>
             </div>
 
             {/* Glowing Status Badge */}
@@ -128,7 +137,7 @@ export function PendingApprovalScreen({
                 type="button"
                 disabled={checking}
                 onClick={handleCheck}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-primary to-info hover:from-primary-hover hover:to-primary text-on-primary rounded-xl text-sm font-medium btn-glow transition-all disabled:opacity-60"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 bg-primary hover:bg-primary-hover text-on-primary rounded-xl text-sm font-medium btn-glow transition-all disabled:opacity-60"
               >
                 <RefreshCw className={`w-4 h-4 ${checking ? 'animate-spin' : ''}`} />
                 <span>ตรวจสอบสถานะอีกครั้ง</span>

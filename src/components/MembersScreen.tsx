@@ -247,7 +247,7 @@ export function MembersScreen({
                 Array.from({ length: 3 }).map((_, idx) => (
                   <tr key={idx}>
                     <td colSpan={7} className="px-4 py-4">
-                      <div className="h-5 rounded bg-surface/50 animate-pulse" />
+                      <div className="h-5 rounded bg-surface-container animate-pulse" />
                     </td>
                   </tr>
                 ))
@@ -262,7 +262,7 @@ export function MembersScreen({
                 </tr>
               ) : (
                 filtered.map((m) => (
-                  <tr key={m.id} className="hover:bg-surface/30 transition-colors">
+                  <tr key={m.id} className="hover:bg-surface-container/70 transition-colors">
                     <td className="px-4 py-3 whitespace-nowrap">
                       <span className="text-sm font-medium text-on-surface">{m.robloxName}</span>
                     </td>
@@ -305,7 +305,7 @@ export function MembersScreen({
                         <button
                           type="button"
                           onClick={() => onOpenMember(m)}
-                          className="px-3 py-1.5 glass-pill hover:bg-surface/40 text-on-surface rounded-xl text-xs font-medium transition-colors"
+                          className="px-3 py-1.5 glass-pill hover:bg-primary-container/50 text-on-surface rounded-xl text-xs font-medium transition-colors"
                         >
                           ดูข้อมูล
                         </button>
@@ -324,7 +324,7 @@ export function MembersScreen({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-canvas-slate/75 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-canvas-slate/40 backdrop-blur-sm"
         >
           <div className="glass-panel-lg rounded-[20px] max-w-md w-full p-6 flex flex-col gap-5">
             <div className="flex items-start gap-3">
@@ -344,7 +344,7 @@ export function MembersScreen({
               <button
                 type="button"
                 onClick={() => setPendingDelete(null)}
-                className="px-4 py-2 rounded-xl glass-pill hover:bg-surface/40 text-on-surface text-xs font-medium"
+                className="px-4 py-2 rounded-xl glass-pill hover:bg-primary-container/50 text-on-surface text-xs font-medium"
               >
                 ยกเลิก
               </button>
@@ -366,7 +366,7 @@ export function MembersScreen({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-canvas-slate/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-canvas-slate/40 backdrop-blur-sm flex items-center justify-center p-4"
         >
           <form
             onSubmit={handleAdd}

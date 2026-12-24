@@ -209,7 +209,7 @@ export function DashboardScreen({
                 Array.from({ length: 3 }).map((_, idx) => (
                   <tr key={idx}>
                     <td colSpan={6} className="px-4 py-4">
-                      <div className="h-5 rounded bg-surface/50 animate-pulse w-full" />
+                      <div className="h-5 rounded bg-surface-container animate-pulse w-full" />
                     </td>
                   </tr>
                 ))
@@ -224,7 +224,7 @@ export function DashboardScreen({
                 </tr>
               ) : (
                 recentApplicants.map((item) => (
-                  <tr key={item.id} className="hover:bg-surface/30 transition-colors">
+                  <tr key={item.id} className="hover:bg-surface-container/70 transition-colors">
                     <td className="px-4 py-3 whitespace-nowrap">
                       <span className="font-mono text-xs text-on-surface-variant tabular-nums">
                         {item.timestampLabel}

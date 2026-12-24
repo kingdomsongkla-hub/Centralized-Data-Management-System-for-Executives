@@ -30,22 +30,31 @@ export function LoginScreen({ onGoogleLogin, loading, error }: LoginScreenProps)
 
   return (
     <div className="min-h-screen mesh-bg text-on-surface relative overflow-x-hidden flex items-center justify-center p-4 sm:p-6">
-      {/* Ambient Glowing Orbs */}
+      {/* Ambient Glowing Orbs & Emblem Backdrop */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary/40 blur-3xl" />
-        <div className="absolute bottom-0 -right-20 w-96 h-96 rounded-full bg-accent-cyan/25 blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-info/20 blur-3xl" />
+        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary/15 blur-3xl" />
+        <div className="absolute bottom-0 -right-20 w-96 h-96 rounded-full bg-accent-cyan/15 blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-info/10 blur-3xl" />
+        <img
+          src="/assets/aistudio/_____________________________________________________instagram_post_4a3d324c.png"
+          alt=""
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] max-w-[90vw] opacity-[0.06] select-none"
+        />
       </div>
 
       <main className="relative z-10 w-full max-w-md">
         <div className="glass-panel-lg rounded-[20px] overflow-hidden">
           <div className="p-6 sm:p-8">
             <header className="flex flex-col items-center text-center gap-3 mb-8">
-              <div className="w-16 h-16 rounded-2xl bg-primary/30 border border-accent-cyan/40 text-on-primary flex items-center justify-center btn-glow">
-                <ShieldCheck className="w-8 h-8" />
+              <div className="w-20 h-20 rounded-2xl bg-primary-container border border-accent-cyan/35 overflow-hidden btn-glow">
+                <img
+                  src="/assets/aistudio/_____________________________________________________instagram_post_4a3d324c.png"
+                  alt="ตราสัญลักษณ์เว็บไซต์"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="flex flex-col gap-1">
-                <span className="text-xs font-semibold tracking-wider text-accent-cyan uppercase">
+                <span className="text-xs font-semibold tracking-wider text-primary uppercase">
                   Executive Command Portal
                 </span>
                 <h1 className="text-xl font-semibold text-on-surface text-balance leading-snug">
@@ -62,7 +71,7 @@ export function LoginScreen({ onGoogleLogin, loading, error }: LoginScreenProps)
                 type="button"
                 disabled={loading}
                 onClick={handleGoogleClick}
-                className="w-full inline-flex items-center justify-center gap-2.5 px-4 py-3 bg-white hover:bg-blue-50 text-canvas-slate rounded-xl font-semibold text-sm transition-colors shadow-lg disabled:opacity-60"
+                className="w-full inline-flex items-center justify-center gap-2.5 px-4 py-3 bg-white hover:bg-surface-container border border-outline text-canvas-slate rounded-xl font-semibold text-sm transition-colors shadow-sm disabled:opacity-60"
               >
                 <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path
@@ -87,7 +96,7 @@ export function LoginScreen({ onGoogleLogin, loading, error }: LoginScreenProps)
 
               <p className="text-xs text-on-surface-variant text-center leading-relaxed">
                 บัญชี Google ใหม่ต้องได้รับการอนุมัติและกำหนดระดับสิทธิ์จากระดับสั่งการก่อนเข้าใช้งาน
-                <span className="block text-amber-300/90 mt-1">
+                <span className="block text-on-status-pending font-medium mt-1">
                   บัญชีเจ้าของระบบ (Owner): <span className="font-mono">kingdomsongkla@gmail.com</span>
                 </span>
               </p>
@@ -169,7 +178,7 @@ export function LoginScreen({ onGoogleLogin, loading, error }: LoginScreenProps)
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-primary to-info hover:from-primary-hover hover:to-primary text-on-primary rounded-xl text-sm font-semibold btn-glow transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-primary hover:bg-primary-hover text-on-primary rounded-xl text-sm font-semibold btn-glow transition-all"
               >
                 <LogIn className="w-4 h-4" />
                 <span>เข้าสู่ระบบผู้บริหาร (Sign In)</span>

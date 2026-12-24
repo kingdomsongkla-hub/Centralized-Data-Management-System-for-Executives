@@ -227,7 +227,7 @@ export function ApplicantsScreen({
                 type="button"
                 disabled={syncingSheets}
                 onClick={() => void onSyncFromSheets()}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl glass-pill hover:bg-surface/40 text-on-surface text-sm font-medium transition-colors whitespace-nowrap disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl glass-pill hover:bg-primary-container/50 text-on-surface text-sm font-medium transition-colors whitespace-nowrap disabled:opacity-60"
               >
                 <RefreshCw className={`w-4 h-4 ${syncingSheets ? 'animate-spin' : ''}`} />
                 <span>{syncingSheets ? 'กำลังซิงก์...' : 'ซิงก์จาก Google Sheets'}</span>
@@ -349,7 +349,7 @@ export function ApplicantsScreen({
                 Array.from({ length: 3 }).map((_, idx) => (
                   <tr key={idx}>
                     <td colSpan={7} className="px-4 py-4">
-                      <div className="h-5 rounded bg-surface/50 animate-pulse" />
+                      <div className="h-5 rounded bg-surface-container animate-pulse" />
                     </td>
                   </tr>
                 ))
@@ -364,7 +364,7 @@ export function ApplicantsScreen({
                 </tr>
               ) : (
                 filtered.map((item) => (
-                  <tr key={item.id} className="hover:bg-surface/30 transition-colors">
+                  <tr key={item.id} className="hover:bg-surface-container/70 transition-colors">
                     <td className="px-4 py-3 whitespace-nowrap">
                       <span className="font-mono text-xs text-on-surface-variant tabular-nums">
                         {item.timestampLabel}
@@ -410,7 +410,7 @@ export function ApplicantsScreen({
           role="dialog"
           aria-modal="true"
           aria-labelledby="applicant-modal-title"
-          className="fixed inset-0 z-50 bg-canvas-slate/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-canvas-slate/40 backdrop-blur-sm flex items-center justify-center p-4"
         >
           <div className="glass-panel-lg rounded-[20px] max-w-2xl w-full overflow-hidden">
             <header className="px-6 py-4 border-b border-outline-variant/40 flex items-center justify-between gap-3">
@@ -424,7 +424,7 @@ export function ApplicantsScreen({
                 type="button"
                 aria-label="ปิดหน้าต่าง"
                 onClick={() => onSelectApplicant(null)}
-                className="w-9 h-9 rounded-xl glass-pill text-on-surface flex items-center justify-center hover:bg-surface/40"
+                className="w-9 h-9 rounded-xl glass-pill text-on-surface flex items-center justify-center hover:bg-primary-container/50"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -560,7 +560,7 @@ export function ApplicantsScreen({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-canvas-slate/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-canvas-slate/40 backdrop-blur-sm flex items-center justify-center p-4"
         >
           <form
             onSubmit={handleCreate}
