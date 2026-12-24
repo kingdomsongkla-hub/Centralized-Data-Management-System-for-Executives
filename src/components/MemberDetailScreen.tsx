@@ -8,6 +8,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { MemberStatusBadge } from './StatusBadge';
+import { DiscordLinkCard } from './DiscordLinkCard';
 import {
   getInitials,
   type ActiveRole,
@@ -197,6 +198,15 @@ export function MemberDetailScreen({
               </dd>
             </div>
           </dl>
+
+          <DiscordLinkCard
+            entityKey={`member:${member.id}`}
+            displayName={member.robloxName}
+            discordName={member.discordName}
+            agency={member.agency}
+            readOnly={!isCommand}
+            compact
+          />
         </section>
 
         {/* Right Column: Promote/Demote & Edit Form */}

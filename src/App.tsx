@@ -1502,6 +1502,8 @@ function PortalApp() {
           onSaveSheetsUrl={handleSaveSheetsUrl}
           onSyncFromSheets={handleSyncFromSheets}
           syncingSheets={syncingSheets}
+          onNavigate={setActiveScreen}
+          onNotify={showNotice}
         />
       )}
 

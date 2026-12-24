@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { CheckCircle2, Lock, Plus, RefreshCw, X, XCircle } from 'lucide-react';
 import { ApplicantStatusBadge } from './StatusBadge';
+import { DiscordLinkCard } from './DiscordLinkCard';
 import {
   isPendingApplicantStatus,
   type ActiveRole,
@@ -412,7 +413,7 @@ export function ApplicantsScreen({
           aria-labelledby="applicant-modal-title"
           className="fixed inset-0 z-50 bg-canvas-slate/40 backdrop-blur-sm flex items-center justify-center p-4"
         >
-          <div className="glass-panel-lg rounded-[20px] max-w-2xl w-full overflow-hidden">
+          <div className="glass-panel-lg rounded-[20px] max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
             <header className="px-6 py-4 border-b border-outline-variant/40 flex items-center justify-between gap-3">
               <div>
                 <h2 id="applicant-modal-title" className="text-lg font-semibold text-on-surface">
@@ -430,7 +431,7 @@ export function ApplicantsScreen({
               </button>
             </header>
 
-            <div className="p-6 flex flex-col gap-5">
+            <div className="p-6 flex flex-col gap-5 flex-1 min-h-0 overflow-y-auto">
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <dt className="text-xs text-on-surface-variant">Name in Roblox</dt>
@@ -455,6 +456,14 @@ export function ApplicantsScreen({
                   </dd>
                 </div>
               </dl>
+
+              <DiscordLinkCard
+                entityKey={`applicant:${selectedApplicant.id}`}
+                displayName={selectedApplicant.robloxName}
+                discordName={selectedApplicant.discordName}
+                agency={selectedApplicant.agency}
+                readOnly={effectiveRole === 'directorate'}
+              />
 
               {effectiveRole === 'command' ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-outline-variant/40">

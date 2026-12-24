@@ -1,22 +1,82 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import {
+  ArrowRight,
+  Award,
   Crown,
   Database,
+  History,
   Lock,
   RefreshCw,
+  Save,
+  Server,
   ShieldAlert,
+  ShieldCheck,
+  SlidersHorizontal,
   Table2,
   UserCheck,
   UserPlus,
+  Users,
   X,
 } from 'lucide-react';
 import { isOwnerEmail, OWNER_EMAIL } from '../lib/firebase';
+import { DiscordGuildsPanel, RanksMappingPanel } from './DiscordSettingsPanels';
 import type {
   ActiveRole,
   AdminAccount,
   ExecUser,
+  ScreenId,
   SystemConfigRecord,
 } from '../types/portal';
+
+type SettingsTab =
+  | 'accounts'
+  | 'discord-guilds'
+  | 'ranks-mapping'
+  | 'sheets-sync'
+  | 'permissions-history';
+
+interface SheetsExtraSettings {
+  spreadsheetId: string;
+  inputSheetName: string;
+  timezone: string;
+  webhookSecretConfigured: boolean;
+  autoSync: boolean;
+}
+
+const SHEETS_EXTRA_STORAGE_KEY = 'rtn_rtp_sheets_extra_v1';
+
+const DEFAULT_SHEETS_EXTRA: SheetsExtraSettings = {
+  spreadsheetId: '',
+  inputSheetName: 'Input',
+  timezone: 'Asia/Bangkok (UTC+07:00)',
+  webhookSecretConfigured: false,
+  autoSync: true,
+};
+
+function loadSheetsExtra(): SheetsExtraSettings {
+  try {
+    const raw = window.localStorage.getItem(SHEETS_EXTRA_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<SheetsExtraSettings>;
+      return {
+        spreadsheetId: typeof parsed.spreadsheetId === 'string' ? parsed.spreadsheetId : '',
+        inputSheetName:
+          typeof parsed.inputSheetName === 'string' && parsed.inputSheetName.trim()
+            ? parsed.inputSheetName
+            : 'Input',
+        timezone:
+          typeof parsed.timezone === 'string' && parsed.timezone.trim()
+            ? parsed.timezone
+            : 'Asia/Bangkok (UTC+07:00)',
+        webhookSecretConfigured: Boolean(parsed.webhookSecretConfigured),
+        autoSync: typeof parsed.autoSync === 'boolean' ? parsed.autoSync : true,
+      };
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return DEFAULT_SHEETS_EXTRA;
+}
 
 interface SettingsScreenProps {
   effectiveRole: ActiveRole;
@@ -43,6 +103,8 @@ interface SettingsScreenProps {
   onSaveSheetsUrl: (rawUrlOrId: string) => Promise<void>;
   onSyncFromSheets: (mode?: 'applicants' | 'organize') => Promise<void>;
   syncingSheets?: boolean;
+  onNavigate?: (screen: ScreenId) => void;
+  onNotify?: (msg: string, tone?: 'success' | 'error') => void;
 }
 
 const STATUS_BADGE_MAP: Record<string, string> = {
@@ -70,18 +132,46 @@ export function SettingsScreen({
   onSaveSheetsUrl,
   onSyncFromSheets,
   syncingSheets = false,
+  onNavigate,
+  onNotify,
 }: SettingsScreenProps) {
   const isCommand = effectiveRole === 'command';
+  const notify = (msg: string, tone: 'success' | 'error' = 'success') => {
+    onNotify?.(msg, tone);
+  };
 
+  const [activeTab, setActiveTab] = useState<SettingsTab>('accounts');
   const [selectedRoles, setSelectedRoles] = useState<Record<string, ActiveRole | ''>>({});
   const [busyUserId, setBusyUserId] = useState<string | null>(null);
 
   const [sheetsUrlInput, setSheetsUrlInput] = useState(config.sheetsUrl || '');
   const [savingSheetsUrl, setSavingSheetsUrl] = useState(false);
 
+  const [sheetsExtra, setSheetsExtra] = useState<SheetsExtraSettings>(() => loadSheetsExtra());
+  const [webhookSecretDraft, setWebhookSecretDraft] = useState('');
+
   useEffect(() => {
     setSheetsUrlInput(config.sheetsUrl || '');
   }, [config.sheetsUrl]);
+
+  const handleSaveSheetsExtra = () => {
+    if (!isCommand) return;
+    const next: SheetsExtraSettings = {
+      ...sheetsExtra,
+      spreadsheetId: sheetsExtra.spreadsheetId.trim(),
+      inputSheetName: sheetsExtra.inputSheetName.trim() || 'Input',
+      webhookSecretConfigured:
+        webhookSecretDraft.trim().length > 0 ? true : sheetsExtra.webhookSecretConfigured,
+    };
+    setSheetsExtra(next);
+    setWebhookSecretDraft('');
+    try {
+      window.localStorage.setItem(SHEETS_EXTRA_STORAGE_KEY, JSON.stringify(next));
+      notify('บันทึกการตั้งค่า Google Sheets และระบบเรียบร้อยแล้ว');
+    } catch {
+      notify('ไม่สามารถบันทึกการตั้งค่าในเบราว์เซอร์ได้', 'error');
+    }
+  };
 
   const [agencyInput, setAgencyInput] = useState('');
   const [rankInput, setRankInput] = useState('');
@@ -230,7 +320,75 @@ export function SettingsScreen({
           !isCommand ? 'opacity-45 pointer-events-none select-none' : ''
         }`}
       >
-        {/* Section 0: Google Account Approval Queue */}
+        {/* 5-Tab Frosted Glass Navigation Bar */}
+        <nav
+          aria-label="หมวดหมู่การตั้งค่าระบบ"
+          className="glass-panel rounded-2xl p-2 flex flex-wrap items-center gap-2"
+        >
+          {(
+            [
+              {
+                id: 'accounts' as SettingsTab,
+                label: 'บัญชีผู้บริหาร',
+                icon: Users,
+                badge: activePending.length > 0 ? activePending.length : undefined,
+              },
+              {
+                id: 'discord-guilds' as SettingsTab,
+                label: 'เซิร์ฟเวอร์ Discord',
+                icon: Server,
+              },
+              {
+                id: 'ranks-mapping' as SettingsTab,
+                label: 'จัดการยศ & Role ID',
+                icon: Award,
+              },
+              {
+                id: 'sheets-sync' as SettingsTab,
+                label: 'Google Sheets & ระบบ',
+                icon: SlidersHorizontal,
+              },
+              {
+                id: 'permissions-history' as SettingsTab,
+                label: 'กำหนดสิทธิ์ & ประวัติ',
+                icon: ShieldCheck,
+              },
+            ] as const
+          ).map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                aria-current={isActive ? 'page' : undefined}
+                onClick={() => setActiveTab(tab.id)}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap ${
+                  isActive
+                    ? 'bg-primary text-on-primary shadow-sm'
+                    : 'glass-pill text-on-surface hover:bg-primary-container/60'
+                }`}
+              >
+                <Icon className="w-4 h-4 shrink-0" />
+                <span>{tab.label}</span>
+                {'badge' in tab && tab.badge !== undefined && (
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums ${
+                      isActive
+                        ? 'bg-white/25 text-on-primary'
+                        : 'bg-status-pending-bg text-on-status-pending'
+                    }`}
+                  >
+                    {tab.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Tab 1: Accounts (Pending Google Approval Queue + Active Admin Accounts) */}
+        {activeTab === 'accounts' && (
         <section className="glass-panel rounded-2xl overflow-hidden border border-accent-cyan/30">
           <div className="px-6 py-4 border-b border-outline-variant/40 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-col gap-1">
@@ -371,79 +529,10 @@ export function SettingsScreen({
           </div>
         </section>
 
-        {/* Section 1: Data Source Connections */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="glass-panel rounded-2xl p-4 flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-status-approved-bg text-on-status-approved flex items-center justify-center shrink-0">
-                  <Table2 className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-base font-semibold text-on-surface">
-                    Google Sheets (Applicants Input)
-                  </p>
-                  <p className="text-xs text-on-surface-variant">
-                    เชื่อมต่อผ่าน Apps Script Web App URL หรือ Deployment ID
-                  </p>
-                </div>
-              </div>
-              <span className="px-3 py-1 rounded-full bg-status-approved-bg text-on-status-approved text-xs font-semibold shrink-0">
-                Connected
-              </span>
-            </div>
+        )}
 
-            <div className="flex flex-col sm:flex-row gap-2">
-              <input
-                type="text"
-                aria-label="Apps Script Web App URL หรือ Deployment ID"
-                value={sheetsUrlInput}
-                onChange={(e) => setSheetsUrlInput(e.target.value)}
-                disabled={!isCommand}
-                placeholder="https://script.google.com/macros/s/.../exec หรือ Deployment ID"
-                className="glass-input flex-1 px-3 py-1.5 rounded-xl font-mono text-xs text-on-surface placeholder:text-on-surface-variant/70"
-              />
-              <button
-                type="button"
-                disabled={!isCommand || savingSheetsUrl || !sheetsUrlInput.trim()}
-                onClick={() => void handleSaveSheets()}
-                className="px-3 py-1.5 rounded-xl bg-primary hover:bg-primary-hover text-on-primary text-xs font-medium whitespace-nowrap disabled:opacity-50"
-              >
-                {savingSheetsUrl ? 'กำลังบันทึก...' : 'บันทึก URL'}
-              </button>
-              <button
-                type="button"
-                disabled={!isCommand || syncingSheets}
-                onClick={() => void onSyncFromSheets('organize')}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl glass-pill hover:bg-primary-container/50 text-on-surface text-xs font-medium whitespace-nowrap disabled:opacity-50"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${syncingSheets ? 'animate-spin' : ''}`} />
-                <span>{syncingSheets ? 'กำลังซิงก์...' : 'ซิงก์ทันที'}</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="glass-panel rounded-2xl p-4 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-status-pending-bg text-on-status-pending flex items-center justify-center shrink-0">
-                <Database className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-base font-semibold text-on-surface">
-                  Firebase Firestore (Members &amp; Config)
-                </p>
-                <p className="text-xs text-on-surface-variant">
-                  ฐานข้อมูลสมาชิก ประวัติ และค่าตั้งต้น
-                </p>
-              </div>
-            </div>
-            <span className="px-3 py-1 rounded-full bg-status-approved-bg text-on-status-approved text-xs font-semibold">
-              Connected
-            </span>
-          </div>
-        </section>
-
-        {/* Section 2: Admin Accounts & Role Assignment */}
+        {/* Tab 1 cont.: Admin Accounts & Role Assignment */}
+        {activeTab === 'accounts' && (
         <section className="glass-panel rounded-2xl overflow-hidden">
           <div className="px-6 py-4 border-b border-outline-variant/40 flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -671,8 +760,218 @@ export function SettingsScreen({
           </div>
         </section>
 
-        {/* Section 3: Tag/Chip Managers */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        )}
+
+        {/* Tab 2: Multi-Guild Discord Servers */}
+        {activeTab === 'discord-guilds' && (
+          <DiscordGuildsPanel
+            agencies={config.agencies}
+            isCommand={isCommand}
+            onNotify={notify}
+          />
+        )}
+
+        {/* Tab 3: Ranks to Discord Role ID Mapping */}
+        {activeTab === 'ranks-mapping' && (
+          <RanksMappingPanel
+            ranks={config.ranks}
+            agencies={config.agencies}
+            isCommand={isCommand}
+            onNotify={notify}
+          />
+        )}
+
+        {/* Tab 4: Google Sheets & System Connections + Master Data Tag Managers */}
+        {activeTab === 'sheets-sync' && (
+          <>
+            <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div className="lg:col-span-2 glass-panel rounded-2xl p-5 flex flex-col gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-status-approved-bg text-on-status-approved flex items-center justify-center shrink-0">
+                      <Table2 className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-base font-semibold text-on-surface">
+                        Google Sheets (Applicants Input)
+                      </p>
+                      <p className="text-xs text-on-surface-variant">
+                        เชื่อมต่อผ่าน Apps Script Web App URL หรือ Deployment ID และตั้งค่าพารามิเตอร์การซิงก์
+                      </p>
+                    </div>
+                  </div>
+                  <span className="px-3 py-1 rounded-full bg-status-approved-bg text-on-status-approved text-xs font-semibold shrink-0">
+                    Connected
+                  </span>
+                </div>
+
+                {/* Live Apps Script Web App URL (persisted in Firestore) */}
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-xs font-medium text-on-surface-variant">
+                    Apps Script Web App URL หรือ Deployment ID (ใช้งานจริง)
+                  </span>
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      type="text"
+                      aria-label="Apps Script Web App URL หรือ Deployment ID"
+                      value={sheetsUrlInput}
+                      onChange={(e) => setSheetsUrlInput(e.target.value)}
+                      disabled={!isCommand}
+                      placeholder="https://script.google.com/macros/s/.../exec หรือ Deployment ID"
+                      className="glass-input flex-1 px-3 py-2 rounded-xl font-mono text-xs text-on-surface placeholder:text-on-surface-variant/70"
+                    />
+                    <button
+                      type="button"
+                      disabled={!isCommand || savingSheetsUrl || !sheetsUrlInput.trim()}
+                      onClick={() => void handleSaveSheets()}
+                      className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover text-on-primary text-xs font-medium whitespace-nowrap disabled:opacity-50"
+                    >
+                      {savingSheetsUrl ? 'กำลังบันทึก...' : 'บันทึก URL'}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={!isCommand || syncingSheets}
+                      onClick={() => void onSyncFromSheets('organize')}
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl glass-pill hover:bg-primary-container/50 text-on-surface text-xs font-medium whitespace-nowrap disabled:opacity-50"
+                    >
+                      <RefreshCw className={`w-3.5 h-3.5 ${syncingSheets ? 'animate-spin' : ''}`} />
+                      <span>{syncingSheets ? 'กำลังซิงก์...' : 'ทดสอบ & ซิงก์'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Additional Sync Parameters (persisted locally) */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-outline-variant/40">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-xs text-on-surface-variant">
+                      Spreadsheet ID / ลิงก์ชีต (อ้างอิง)
+                    </span>
+                    <input
+                      type="text"
+                      disabled={!isCommand}
+                      value={sheetsExtra.spreadsheetId}
+                      onChange={(e) =>
+                        setSheetsExtra((prev) => ({ ...prev, spreadsheetId: e.target.value }))
+                      }
+                      placeholder="ระบุ Spreadsheet ID หรือ URL"
+                      className="glass-input px-3 py-2 rounded-xl font-mono text-xs text-on-surface placeholder:text-on-surface-variant/60"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-xs text-on-surface-variant">ชื่อแผ่นงานรับสมัคร (Input Sheet)</span>
+                    <input
+                      type="text"
+                      disabled={!isCommand}
+                      value={sheetsExtra.inputSheetName}
+                      onChange={(e) =>
+                        setSheetsExtra((prev) => ({ ...prev, inputSheetName: e.target.value }))
+                      }
+                      placeholder="Input"
+                      className="glass-input px-3 py-2 rounded-xl text-xs text-on-surface"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-xs text-on-surface-variant">เขตเวลา (Timezone)</span>
+                    <select
+                      disabled={!isCommand}
+                      value={sheetsExtra.timezone}
+                      onChange={(e) =>
+                        setSheetsExtra((prev) => ({ ...prev, timezone: e.target.value }))
+                      }
+                      className="glass-input px-3 py-2 rounded-xl text-xs text-on-surface"
+                    >
+                      <option value="Asia/Bangkok (UTC+07:00)">Asia/Bangkok (UTC+07:00)</option>
+                      <option value="UTC">UTC</option>
+                    </select>
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-xs text-on-surface-variant">
+                      Webhook Secret Key{' '}
+                      {sheetsExtra.webhookSecretConfigured && (
+                        <span className="text-on-status-approved font-medium">(ตั้งค่าไว้แล้ว)</span>
+                      )}
+                    </span>
+                    <input
+                      type="password"
+                      autoComplete="off"
+                      disabled={!isCommand}
+                      value={webhookSecretDraft}
+                      onChange={(e) => setWebhookSecretDraft(e.target.value)}
+                      placeholder="กรอก Secret Key ใหม่ (ไม่แสดงค่าเดิม)"
+                      className="glass-input px-3 py-2 rounded-xl font-mono text-xs text-on-surface placeholder:text-on-surface-variant/60"
+                    />
+                  </label>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <label className="inline-flex items-center gap-2.5 text-xs text-on-surface cursor-pointer">
+                    <input
+                      type="checkbox"
+                      disabled={!isCommand}
+                      checked={sheetsExtra.autoSync}
+                      onChange={(e) =>
+                        setSheetsExtra((prev) => ({ ...prev, autoSync: e.target.checked }))
+                      }
+                      className="w-4 h-4 rounded accent-primary"
+                    />
+                    <span>เปิดใช้งานการซิงก์ข้อมูลอัตโนมัติ (Auto-sync)</span>
+                  </label>
+                  <button
+                    type="button"
+                    disabled={!isCommand}
+                    onClick={handleSaveSheetsExtra}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover text-on-primary text-xs font-medium disabled:opacity-50"
+                  >
+                    <Save className="w-3.5 h-3.5" />
+                    <span>บันทึกการตั้งค่า</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="glass-panel rounded-2xl p-5 flex flex-col justify-between gap-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-status-pending-bg text-on-status-pending flex items-center justify-center shrink-0">
+                      <Database className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-base font-semibold text-on-surface">
+                        Firebase Firestore
+                      </p>
+                      <p className="text-xs text-on-surface-variant">
+                        ฐานข้อมูลสมาชิก ประวัติ และค่าตั้งต้น
+                      </p>
+                    </div>
+                  </div>
+                  <span className="px-3 py-1 rounded-full bg-status-approved-bg text-on-status-approved text-xs font-semibold shrink-0">
+                    Connected
+                  </span>
+                </div>
+                <div className="rounded-xl bg-surface-container/60 border border-outline-variant/40 p-3 flex flex-col gap-1.5 text-xs text-on-surface-variant">
+                  <div className="flex items-center justify-between">
+                    <span>บัญชีผู้บริหารใช้งาน</span>
+                    <span className="font-mono font-semibold text-on-surface tabular-nums">
+                      {1 + visibleApprovedUsers.length + nonOwnerAccounts.length}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>คำขอรออนุมัติ</span>
+                    <span className="font-mono font-semibold text-on-surface tabular-nums">
+                      {activePending.length}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>หน่วยงาน / ชั้นยศ</span>
+                    <span className="font-mono font-semibold text-on-surface tabular-nums">
+                      {config.agencies.length} / {config.ranks.length}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Tag/Chip Managers (Firestore-backed Master Data) */}
+            <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Agencies */}
           <div className="glass-panel rounded-2xl p-4 flex flex-col gap-3">
             <h3 className="text-base font-semibold text-on-surface">หน่วยงาน (Agencies)</h3>
@@ -855,6 +1154,69 @@ export function SettingsScreen({
             </div>
           </div>
         </section>
+          </>
+        )}
+
+        {/* Tab 5: Permissions & History Navigation Cards */}
+        {activeTab === 'permissions-history' && (
+          <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              {
+                id: 'role-permissions' as ScreenId,
+                title: 'กำหนดสิทธิ์แต่ละระดับ',
+                description:
+                  'ปรับสิทธิ์การเข้าถึงและปุ่มการทำงานของระดับสั่งการ ปฏิบัติการ และอำนวยการ',
+                icon: ShieldCheck,
+                badge: 'RBAC Policy',
+              },
+              {
+                id: 'access-matrix' as ScreenId,
+                title: 'ตารางสิทธิ์การใช้งาน',
+                description:
+                  'ตรวจสอบภาพรวมตารางเปรียบเทียบสิทธิ์แต่ละหน้าจอและฟังก์ชันทั้ง 3 ระดับ',
+                icon: Table2,
+                badge: 'Access Matrix',
+              },
+              {
+                id: 'history' as ScreenId,
+                title: 'ประวัติการดำเนินการ',
+                description:
+                  'ดูบันทึกย้อนหลังการอนุมัติ การแก้ไขข้อมูลสมาชิก และการเปลี่ยนสิทธิ์ทั้งหมด',
+                icon: History,
+                badge: 'Audit Log',
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onNavigate?.(item.id)}
+                  className="glass-panel rounded-2xl p-5 text-left flex flex-col gap-4 hover:border-primary/50 hover:bg-surface/80 transition-all group"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="w-11 h-11 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="px-2.5 py-0.5 rounded-full glass-pill text-[11px] font-medium text-on-surface-variant">
+                      {item.badge}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <h3 className="text-base font-semibold text-on-surface">{item.title}</h3>
+                    <p className="text-xs text-on-surface-variant leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary mt-auto group-hover:translate-x-0.5 transition-transform">
+                    <span>เปิดหน้านี้</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </div>
+                </button>
+              );
+            })}
+          </section>
+        )}
       </div>
 
       {/* Add Executive Modal */}
