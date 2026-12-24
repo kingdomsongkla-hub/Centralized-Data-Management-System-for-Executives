@@ -79,15 +79,10 @@ export function AppShell({
 
   return (
     <div className="min-h-screen mesh-bg text-on-surface relative overflow-x-hidden">
-      {/* Ambient Orbs & Subtle Emblem Watermark */}
+      {/* Ambient Orbs */}
       <div aria-hidden="true" className="no-print pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-primary/15 blur-3xl" />
         <div className="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-accent-cyan/15 blur-3xl" />
-        <img
-          src="/assets/aistudio/_____________________________________________________instagram_post_4a3d324c.png"
-          alt=""
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] max-w-[80vw] opacity-[0.045] select-none"
-        />
       </div>
 
       <div className="relative z-10 min-h-screen flex p-0 lg:p-4 gap-4">

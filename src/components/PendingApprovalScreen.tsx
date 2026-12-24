@@ -35,11 +35,6 @@ export function PendingApprovalScreen({
         <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary/15 blur-3xl" />
         <div className="absolute bottom-0 -right-20 w-96 h-96 rounded-full bg-accent-cyan/15 blur-3xl" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-info/10 blur-3xl" />
-        <img
-          src="/assets/aistudio/_____________________________________________________instagram_post_4a3d324c.png"
-          alt=""
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] max-w-[85vw] opacity-[0.06] select-none"
-        />
       </div>
 
       <main className="relative z-10 w-full max-w-lg">
